@@ -7,7 +7,43 @@ from types import MappingProxyType
 MAX_LENGTH = 8192
 MIN_ENTROPY_LENGTH = 12
 MIN_ENTROPY = 3.5
+MIN_SEGMENTED_DIGIT_FRACTION = 0.25
 MIN_LABELS = 5
+# Two-label suffixes used only for depth, never to establish brand ownership.
+MULTIPART_SUFFIXES = frozenset(
+    {
+        "co.uk",
+        "org.uk",
+        "ac.uk",
+        "gov.uk",
+        "net.uk",
+        "me.uk",
+        "com.br",
+        "org.br",
+        "com.mx",
+        "com.ar",
+        "com.tr",
+        "com.cn",
+        "co.jp",
+        "ne.jp",
+        "co.in",
+        "net.in",
+        "org.in",
+        "co.kr",
+        "com.au",
+        "net.au",
+        "org.au",
+        "edu.au",
+        "co.nz",
+        "co.za",
+        "com.sg",
+        "com.hk",
+        "com.tw",
+        "com.my",
+        "co.id",
+        "co.th",
+    }
+)
 RISKY_TLDS = frozenset({"best", "top", "buzz"})
 SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "is.gd", "ow.ly", "cutt.ly")
 TENANTS = (
@@ -49,6 +85,13 @@ REDIRECT_KEYS = frozenset(
         "url",
         "redirect",
         "redirect_uri",
+        "redirect_to",
+        "return_to",
+        "redir",
+        "callback",
+        "to",
+        "u",
+        "r",
         "redirect_url",
         "return",
         "returnurl",
@@ -61,26 +104,160 @@ REDIRECT_KEYS = frozenset(
     }
 )
 BRANDS = {
-    "microsoft": ("microsoft.com", "microsoftonline.com", "live.com"),
+    "microsoft": (
+        "microsoft.com",
+        "microsoftonline.com",
+        "live.com",
+        "microsoft.co.uk",
+        "microsoft.co.jp",
+        "microsoft.ca",
+        "microsoft.de",
+        "microsoft.fr",
+        "microsoft.in",
+        "microsoft.com.br",
+        "microsoft.com.au",
+    ),
     "office365": ("office.com", "office365.com", "microsoft.com"),
-    "outlook": ("live.com", "outlook.com", "office.com", "microsoft.com"),
-    "paypal": ("paypal.com", "paypal.me"),
-    "facebook": ("facebook.com", "fb.com", "meta.com"),
+    "outlook": (
+        "live.com",
+        "outlook.com",
+        "office.com",
+        "microsoft.com",
+        "outlook.jp",
+        "outlook.de",
+        "outlook.fr",
+    ),
+    "paypal": (
+        "paypal.com",
+        "paypal.me",
+        "paypal.co.uk",
+        "paypal.de",
+        "paypal.fr",
+        "paypal.ca",
+        "paypal.com.au",
+        "paypal.it",
+        "paypal.es",
+        "paypal.jp",
+        "paypal.in",
+        "paypal.com.br",
+    ),
+    "facebook": (
+        "facebook.com",
+        "fb.com",
+        "meta.com",
+        "facebook.de",
+        "facebook.fr",
+    ),
     "instagram": ("instagram.com", "facebook.com", "meta.com"),
     "whatsapp": ("whatsapp.com", "whatsapp.net"),
     "telegram": ("telegram.org", "t.me"),
-    "apple": ("apple.com", "icloud.com"),
-    "icloud": ("apple.com", "icloud.com"),
-    "netflix": ("netflix.com",),
+    "apple": (
+        "apple.com",
+        "icloud.com",
+        "apple.co.jp",
+        "apple.co.uk",
+        "apple.ca",
+        "apple.de",
+        "apple.fr",
+        "apple.in",
+        "apple.com.br",
+        "apple.com.au",
+    ),
+    "icloud": ("apple.com", "icloud.com", "icloud.com.cn"),
+    "netflix": (
+        "netflix.com",
+        "netflix.co.uk",
+        "netflix.ca",
+        "netflix.de",
+        "netflix.fr",
+        "netflix.in",
+        "netflix.com.br",
+        "netflix.com.au",
+    ),
     "usps": ("usps.com", "usps.gov"),
-    "dhl": ("dhl.com", "dhl.de"),
-    "google": ("google.com", "google.co.uk", "google.co.in", "googleapis.com"),
-    "amazon": ("amazon.com", "amazon.co.uk", "amazon.in", "amazonaws.com"),
+    "dhl": (
+        "dhl.com",
+        "dhl.de",
+        "dhl.co.uk",
+        "dhl.fr",
+        "dhl.nl",
+        "dhl.it",
+        "dhl.es",
+        "dhl.ca",
+        "dhl.com.au",
+        "dhl.co.jp",
+        "dhl.com.br",
+    ),
+    "google": (
+        "google.com",
+        "googleapis.com",
+        "google.co.uk",
+        "google.co.in",
+        "google.de",
+        "google.fr",
+        "google.ca",
+        "google.com.au",
+        "google.it",
+        "google.es",
+        "google.co.jp",
+        "google.com.br",
+        "google.com.mx",
+        "google.co.za",
+        "google.co.nz",
+        "google.nl",
+        "google.pl",
+        "google.ch",
+        "google.at",
+        "google.ie",
+        "google.com.sg",
+        "google.co.kr",
+        "google.be",
+        "google.com.ar",
+        "google.com.hk",
+        "google.com.tw",
+        "google.com.tr",
+        "google.co.id",
+        "google.com.my",
+        "google.com.ph",
+        "google.co.th",
+        "google.com.vn",
+        "google.se",
+        "google.dk",
+        "google.no",
+        "google.fi",
+        "google.pt",
+    ),
+    "amazon": (
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.in",
+        "amazonaws.com",
+        "amazon.co.jp",
+        "amazon.ca",
+        "amazon.com.br",
+        "amazon.com.mx",
+        "amazon.com.au",
+        "amazon.de",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.nl",
+        "amazon.pl",
+        "amazon.se",
+        "amazon.com.tr",
+        "amazon.ae",
+        "amazon.sa",
+        "amazon.sg",
+        "amazon.co.za",
+        "amazon.ie",
+        "amazon.com.be",
+        "amazon.eg",
+    ),
     "coinbase": ("coinbase.com",),
     "metamask": ("metamask.io",),
-    "binance": ("binance.com",),
-    "dropbox": ("dropbox.com",),
-    "adobe": ("adobe.com",),
+    "binance": ("binance.com", "binance.us"),
+    "dropbox": ("dropbox.com", "dropbox.de", "dropbox.co.uk"),
+    "adobe": ("adobe.com", "adobe.de"),
 }
 
 
@@ -154,6 +331,14 @@ MORE_BRANDS = {
             "lt",
             "cz",
             "pt",
+            "sk",
+            "hu",
+            "ro",
+            "se",
+            "dk",
+            "fi",
+            "at",
+            "ie",
         )
     ),
     "mondialrelay": (
@@ -181,7 +366,19 @@ EXTRA_TENANTS = (
     "wasmer.app",
     "web.core.windows.net",
     "ipfs.inbrowser.link",
+    "trycloudflare.com",
+    "ngrok-free.app",
+    "s3.amazonaws.com",
+    "blob.core.windows.net",
+    "r2.dev",
+    "notion.site",
+    "duckdns.org",
 )
+TENANT_PATHS = {
+    "sites.google.com": "/view/",
+    "docs.google.com": "/forms/",
+    "s3.amazonaws.com": "/",  # Path-style bucket URLs.
+}
 EXTRA_SHORTENERS = ("ln.run",)
 FIRST_PARTY_REDIRECTS = {
     ("accounts.google.com", "cloud.google.com"),
@@ -233,11 +430,13 @@ BRAND_MODIFIERS = frozenset(
     }
 )
 BRAND_MIN_LENGTH = 6
+LOOKALIKE_SUFFIXES = BRAND_MODIFIERS | LURES
 HOSTED_BRANDS = {
     "bci": ("bci.cl",),
     "sfr": ("sfr.fr",),
 }
 # Small visual equivalents, not a full Unicode skeleton implementation.
+MULTI_LOOKALIKES = {"rn": "m", "vv": "w"}
 LOOKALIKES = str.maketrans(
     {
         "\u0430": "a",
@@ -258,12 +457,22 @@ LOOKALIKES = str.maketrans(
         "5": "s",
     }
 )
+LOOKALIKE_BRANDS = (
+    BRANDS
+    | MORE_BRANDS
+    | AMBIGUOUS_BRANDS
+    | HOSTED_BRANDS
+    | {"walletconnect": ("walletconnect.com", "walletconnect.network")}
+)
+
 DEFAULT = Policy(
     {
         **REGIONAL.weights,
         "altered_brand": 35,
         "challenge": 10,
         "brand_lookalike": 65,
+        "userinfo_mismatch": 20,
+        "nonstandard_port": 10,
     },
     expanded=True,
     contextual=True,

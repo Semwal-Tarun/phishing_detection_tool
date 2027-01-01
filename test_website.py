@@ -91,6 +91,147 @@ class WebTests(unittest.TestCase):
         result = explain.inspect_link(self.urls["P090"])
         self.assertNotIn("selectedbank", json.dumps(result))
 
+    def checked_report(self, url: str) -> dict:
+        """Check every span against the actual displayed string."""
+        result = website.report({"url": url})
+        for item in result["signals"]:
+            text = result["parts"][item["field"]]
+            self.assertTrue(0 <= item["start"] < item["end"] <= len(text))
+        return result
+
+    def test_new_evidence_spans(self) -> None:
+        """Highlight the token, path, or port responsible for the finding."""
+        for url, rule, field, expected in (
+            (
+                "https://rnicrosoft.com/",
+                "brand_lookalike",
+                "host",
+                "rnicrosoft",
+            ),
+            (
+                "vvallet-connect.com",
+                "brand_lookalike",
+                "host",
+                "vvallet-connect",
+            ),
+            ("amaz0nlogin.example", "brand_lookalike", "host", "amaz0nlogin"),
+            ("1edger.com", "brand_lookalike", "host", "1edger"),
+            (
+                "id.pay-1edger-test.example",
+                "brand_lookalike",
+                "host",
+                "1edger",
+            ),
+            ("5fr.weebly.com", "brand_lookalike", "host", "5fr"),
+            (
+                "id.docs-xk9q2m7p4w1z.example",
+                "entropy",
+                "host",
+                "xk9q2m7p4w1z",
+            ),
+            ("docs.google.com/forms/d/", "tenant", "path", "/forms/"),
+            ("s3.amazonaws.com/bucket/key", "tenant", "path", "/bucket"),
+            (
+                "http://evil.example:8443/login",
+                "nonstandard_port",
+                "port",
+                ":8443",
+            ),
+            (
+                "https://[2001:db8::1]:8080/",
+                "nonstandard_port",
+                "port",
+                ":8080",
+            ),
+        ):
+            with self.subTest(url=url):
+                result = self.checked_report(url)
+                item = next(s for s in result["signals"] if s["rule"] == rule)
+                self.assertEqual(item["field"], field)
+                text = result["parts"][field]
+                self.assertEqual(text[item["start"] : item["end"]], expected)
+        for domain in (
+            "trycloudflare.com",
+            "ngrok-free.app",
+            "s3.amazonaws.com",
+            "blob.core.windows.net",
+            "r2.dev",
+            "notion.site",
+            "duckdns.org",
+        ):
+            result = self.checked_report("project." + domain)
+            tenant = next(
+                s for s in result["signals"] if s["rule"] == "tenant"
+            )
+            host = result["parts"]["host"]
+            self.assertEqual(domain, host[tenant["start"] : tenant["end"]])
+
+    def test_masked_claim_and_redirect(self) -> None:
+        """A report may identify the host but must hide the credentials."""
+        result = self.checked_report(
+            "https://www.google.com:private-pass@evil.example/"
+        )
+        self.assertEqual(result["label"], "Phishing")
+        self.assertEqual(result["parts"]["host"], "evil.example")
+        self.assertNotIn("private-pass", json.dumps(result))
+        self.assertNotIn("google", json.dumps(result))
+        for signal in result["signals"]:
+            self.assertEqual(signal["field"], "userinfo")
+            self.assertEqual(signal["detail"], "•••@")
+        for key in (
+            "url",
+            "redirect_to",
+            "return_to",
+            "redir",
+            "callback",
+            "to",
+            "u",
+            "r",
+        ):
+            with self.subTest(key=key):
+                result = self.checked_report(
+                    f"https://site.example/?id=private&to=/local&{key}="
+                    "https%25253A%25252F%25252Fother.example%25252F"
+                )
+                self.assertNotIn("private", json.dumps(result))
+                item = next(
+                    s for s in result["signals"] if s["rule"] == "redirect"
+                )
+                self.assertEqual(item["field"], "query")
+                query = result["parts"]["query"]
+                self.assertEqual(
+                    query[item["start"] : item["end"]], key + "=•••"
+                )
+                self.assertEqual(item["detail"], key + " → other.example")
+
+    def test_no_spurious_highlights(self) -> None:
+        """Do not display evidence suppressed by the detector."""
+        for url in (
+            "www.amazon.co.jp",
+            "www.amazon.ca",
+            "www.amazon.com.br/gp/css/order-history",
+            "www.google.de",
+            "www.paypal.co.uk",
+            "www.dhl.co.uk",
+            "www.binance.us",
+            "my.account.shop.co.uk/login",
+            "developer-documentation.dev",
+            "digital-marketing-agency.com",
+            "the-new-york-times.example",
+            "https://site.example:443/",
+            "http://site.example:80/",
+        ):
+            with self.subTest(url=url):
+                result = self.checked_report(url)
+                self.assertEqual("Safe", result["label"])
+                self.assertFalse(
+                    {"entropy", "brand_host", "depth", "nonstandard_port"}
+                    & {s["rule"] for s in result["signals"]}
+                )
+        result = self.checked_report("dhl-tracking.xyz")
+        self.assertNotIn("entropy", {s["rule"] for s in result["signals"]})
+        self.assertEqual(result["label"], "Phishing")
+
     def test_input(self) -> None:
         """Normalize bare domains and reject unsupported inputs."""
         result = website.report({"url": "wordpress.org"})

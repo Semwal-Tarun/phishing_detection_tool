@@ -53,7 +53,7 @@
       <p hidden role="alert" id="error"></p>
       <div class="examples">
         <span>Examples</span>
-        <button data-sample="safe"><i></i>Safe</button>
+        <button data-sample="safe"><i></i>Low risk</button>
         <button data-sample="suspicious"><i></i>Suspicious</button>
         <button data-sample="phishing"><i></i>Phishing</button>
       </div>
@@ -90,13 +90,13 @@
 <footer class="wrap"><span><svg><use href="#shield"/></svg> Scanned on this device. No links saved.</span><button class="plain" id="research">Research &amp; limitations <svg><use href="#arrow"/></svg></button></footer>
 <dialog aria-labelledby="guideTitle">
   <div class="dialog-title"><h2 id="guideTitle">How it works</h2><button class="tool" aria-label="Close" id="close"><svg><use href="#clear"/></svg></button></div>
-  <p>Paste a URL, type a domain, or drop a .txt file containing one link. The local Python engine checks 18 patterns in the address without visiting the site. Bare domains use HTTPS for parsing.</p>
+  <p>Paste a URL, type a domain, or drop a .txt file containing one link. The local Python engine checks 20 patterns in the address without visiting the site. Bare domains use HTTPS for parsing.</p>
   <h3>What does confidence mean?</h3>
   <p>Here, confidence measures the strength of phishing signals. Matched rules add points up to 100. A score of 80 does not mean an 80% chance of fraud.</p>
-  <dl><dt>0–29</dt><dd>Safe · Few signals. Stay cautious.</dd><dt>30–64</dt><dd>Suspicious · Verify independently.</dd><dt>65–100</dt><dd>Phishing · Avoid opening the link.</dd></dl>
+  <dl><dt>0–29</dt><dd>Low risk · No strong signals. Stay cautious.</dd><dt>30–64</dt><dd>Suspicious · Verify independently.</dd><dt>65–100</dt><dd>Phishing · Avoid opening the link.</dd></dl>
   <h3>Research &amp; limitations</h3>
   <p>Checks draw on Unicode security guidance, OWASP, APWG, Interisle and lexical URL research. Expand any finding for its source. Point values are engineering judgments.</p>
-  <p>On 40 held-out links, 11 of 20 phishing links triggered a warning. The other 9 looked safe. The scanner cannot inspect page content, follow redirects or detect every compromised site.</p>
+  <p>On 40 held-out links, 11 of 20 phishing links triggered a warning. The other 9 scored below the warning threshold. The scanner cannot inspect page content, follow redirects or detect every compromised site.</p>
   <p>Reports show a normalized address with credentials, query values and fragments masked. Paths can still contain personal information. Review the report before sharing it.</p>
   <p class="fine">Examples come from the local PhishTank and Tranco-based benchmark. No external service receives your link.</p>
 </dialog>

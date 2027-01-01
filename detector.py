@@ -31,6 +31,8 @@ class Features:
     path: str
     path_words: frozenset[str]
     query: tuple[tuple[str, str], ...]
+    port: int | None = None
+    misleading_userinfo: bool = False
 
 
 @dataclass(frozen=True)
@@ -127,6 +129,9 @@ def extract(url: str, policy: config.Policy = config.DEFAULT) -> Features:
         parts.path,
         words(unquote(parts.path)),
         tuple(parse_qsl(parts.query, max_num_fields=256)),
+        port=parts.port,
+        misleading_userinfo=policy.contextual
+        and identity_mismatch(parts.netloc.rpartition("@")[0], host),
     )
 
 
@@ -138,6 +143,32 @@ def within(host: str, domains: tuple[str, ...]) -> bool:
 def userinfo(f: Features) -> bool:
     """A visible identity may precede the actual host."""
     return f.credentials
+
+
+def identity_mismatch(userinfo: str, host: str) -> bool:
+    """Retain only a mismatch flag. Never inspect the password as a brand."""
+    if not userinfo:
+        return False
+    name = unquote(userinfo.partition(":")[0]).lower().rstrip(".")
+    if foreign_brand(words(name), host, config.LOOKALIKE_BRANDS):
+        return True
+    if "." not in name:
+        return False
+    try:
+        claimed, _ = normalize(name)
+    except ValueError:
+        return False
+    return not within(host, (claimed.removeprefix("www."),))
+
+
+def userinfo_mismatch(f: Features) -> bool:
+    """Add evidence when a username impersonates a different host."""
+    return f.misleading_userinfo
+
+
+def nonstandard_port(f: Features) -> bool:
+    """Unusual web ports are a weak cue, including on numeric hosts."""
+    return f.contextual and f.port not in (None, 80, 443)
 
 
 def numeric_host(f: Features) -> bool:
@@ -228,24 +259,54 @@ def single_edit(word: str, brand: str) -> bool:
     return any(long[:i] + long[i + 1 :] == short for i in range(len(long)))
 
 
+def visual_skeleton(token: str) -> str:
+    """Fold common visual substitutions, including pairs of letters."""
+    folded = token.translate(config.LOOKALIKES)
+    for pair, letter in config.MULTI_LOOKALIKES.items():
+        folded = folded.replace(pair, letter)
+    return folded
+
+
+def lookalike_match(f: Features) -> tuple[int, int, str, str] | None:
+    """Find the changed brand token and its offsets in the ASCII host."""
+    if not f.contextual:
+        return None
+    offset = 0
+    for label, decoded in zip(f.labels, f.unicode_labels, strict=True):
+        for match in re.finditer(r"[^-]+", decoded):
+            token = match.group()
+            skeleton = visual_skeleton(token)
+            if skeleton == token:
+                continue
+            # A compound name such as WalletConnect can span two tokens.
+            end = match.end()
+            following = decoded[end + 1 :].partition("-")[0]
+            if following and skeleton + following in config.LOOKALIKE_BRANDS:
+                skeleton += following
+                token += "-" + following
+                end += 1 + len(following)
+            # Accept a complete brand or a brand joined to a known action.
+            # The changed characters must be in the brand itself.
+            for brand, domains in config.LOOKALIKE_BRANDS.items():
+                if not skeleton.startswith(brand) or token.startswith(brand):
+                    continue
+                suffix = skeleton[len(brand) :]
+                if suffix and suffix not in config.LOOKALIKE_SUFFIXES:
+                    continue
+                if len(brand) < 5 and not (tenant(f) or lure(f) or suffix):
+                    continue
+                if within(f.host, domains):
+                    continue
+                if decoded != label:
+                    return offset, offset + len(label), decoded, brand
+                return offset + match.start(), offset + end, token, brand
+        offset += len(label) + 1
+    return None
+
+
 def brand_lookalike(f: Features) -> bool:
     """Check known brands for common visual substitutions."""
-    if not f.contextual:
-        return False
-    for label in f.unicode_labels:
-        for token in label.split("-"):
-            skeleton = token.translate(config.LOOKALIKES)
-            if (
-                skeleton != token
-                and len(skeleton) >= 5
-                and foreign_brand(
-                    frozenset({skeleton}),
-                    f.host,
-                    config.BRANDS | config.MORE_BRANDS,
-                )
-            ):
-                return True
-    return False
+    return lookalike_match(f) is not None
 
 
 def altered_match(f: Features) -> tuple[str, str] | None:
@@ -294,31 +355,41 @@ def opaque_link(f: Features) -> bool:
     )
 
 
+def redirect_host(f: Features, key: str, value: str) -> str | None:
+    """Return only the off-host destination, shared with the evidence view."""
+    if key.lower() not in config.REDIRECT_KEYS:
+        return None
+    # parse_qsl already removed one layer. Bound further decoding even if
+    # an input is still escaped after the limit.
+    for _ in range(3):
+        decoded = unquote(value)
+        if decoded == value:
+            break
+        value = decoded
+    try:
+        target = urlsplit(value)
+        if not target.hostname or target.scheme not in {"", "http", "https"}:
+            return None
+        host = normalize(target.hostname)[0]
+        if (
+            f.expanded
+            and (f.host, host) in config.FIRST_PARTY_REDIRECTS
+            and "@" not in target.netloc
+            and target.scheme == "https"
+            and target.path in ("", "/")
+            and not target.fragment
+            and target.port in (None, 443)
+            and not target.query
+        ):
+            return None
+        return host if host != f.host else None
+    except ValueError:
+        return None
+
+
 def redirect(f: Features) -> bool:
     """Detect off-host web targets in common redirect parameters."""
-    for key, value in f.query:
-        if key.lower() not in config.REDIRECT_KEYS:
-            continue
-        try:
-            target = urlsplit(unquote(value))
-            if target.hostname and target.scheme in {"", "http", "https"}:
-                host = normalize(target.hostname)[0]
-                if (
-                    f.expanded
-                    and (f.host, host) in config.FIRST_PARTY_REDIRECTS
-                    and "@" not in target.netloc
-                    and target.scheme == "https"
-                    and target.path in ("", "/")
-                    and not target.fragment
-                    and target.port in (None, 443)
-                    and not target.query
-                ):
-                    continue
-                if host != f.host:
-                    return True
-        except ValueError:
-            continue
-    return False
+    return any(redirect_host(f, key, value) for key, value in f.query)
 
 
 def risky_tld(f: Features) -> bool:
@@ -328,13 +399,20 @@ def risky_tld(f: Features) -> bool:
     )
 
 
+def tenant_path(f: Features) -> str | None:
+    """Identify exact hosting routes without matching the provider's site."""
+    prefix = config.TENANT_PATHS.get(f.host)
+    if not f.contextual or not prefix or not f.path.startswith(prefix):
+        return None
+    if prefix == "/":
+        bucket = unquote(f.path)[1:].partition("/")[0]
+        return "/" + bucket if bucket else None
+    return prefix
+
+
 def tenant(f: Features) -> bool:
     """Identify hosts under selected multi-tenant services."""
-    if (
-        f.contextual
-        and f.host == "sites.google.com"
-        and f.path.startswith("/view/")
-    ):
+    if tenant_path(f):
         return True
     domains = config.TENANTS + (config.EXTRA_TENANTS if f.expanded else ())
     return f.host not in domains and within(f.host, domains)
@@ -346,19 +424,44 @@ def shannon(label: str) -> float:
     return -sum(p * math.log2(p) for p in probabilities)
 
 
+def entropy_match(f: Features) -> tuple[int, str] | None:
+    """Return the offset and text used to compute the entropy signal."""
+    if f.numeric:
+        return None
+    offset = 0
+    for label in f.labels[:-1]:
+        start = offset
+        offset += len(label) + 1
+        if label.startswith("xn--") or len(label) < config.MIN_ENTROPY_LENGTH:
+            continue
+        # Historical policies measured the entire label. In the current
+        # policy, test individual tokens before considering a segmented ID.
+        if f.contextual and "-" in label:
+            for token in re.finditer(r"[^-]+", label):
+                text = token.group()
+                if (
+                    len(text) >= config.MIN_ENTROPY_LENGTH
+                    and shannon(text) >= config.MIN_ENTROPY
+                ):
+                    return start + token.start(), text
+            digits = sum(c.isdigit() for c in label)
+            if digits / len(label) < config.MIN_SEGMENTED_DIGIT_FRACTION:
+                continue
+        if shannon(label) >= config.MIN_ENTROPY:
+            return start, label
+    return None
+
+
 def entropy(f: Features) -> bool:
-    """Score random-looking labels without treating Punycode as random."""
-    return not f.numeric and any(
-        len(label) >= config.MIN_ENTROPY_LENGTH
-        and not label.startswith("xn--")
-        and shannon(label) >= config.MIN_ENTROPY
-        for label in f.labels[:-1]
-    )
+    """Score random-looking host tokens, excluding Punycode."""
+    return entropy_match(f) is not None
 
 
 def depth(f: Features) -> bool:
-    """Count labels, without assuming the public suffix length."""
-    return not f.numeric and len(f.labels) >= config.MIN_LABELS
+    """Count a known two-part public suffix as one hostname unit."""
+    suffix = ".".join(f.labels[-2:])
+    count = len(f.labels) - int(suffix in config.MULTIPART_SUFFIXES)
+    return not f.numeric and count >= config.MIN_LABELS
 
 
 def hyphen(f: Features) -> bool:
@@ -368,6 +471,8 @@ def hyphen(f: Features) -> bool:
 
 RULES = (
     userinfo,
+    userinfo_mismatch,
+    nonstandard_port,
     numeric_host,
     mixed_script,
     lure,

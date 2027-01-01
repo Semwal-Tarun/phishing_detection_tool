@@ -15,6 +15,18 @@ COPY = {
         "site, but the actual host comes after it.",
         "RFC 3986 §7.6",
     ),
+    "userinfo_mismatch": (
+        "Identity before @ does not match",
+        "The username looks like a different domain or brand. "
+        "Only the host after @ determines the destination.",
+        "RFC 3986 §7.6",
+    ),
+    "nonstandard_port": (
+        "Unusual web port",
+        "This address specifies a port other than 80 or 443. "
+        "Development and administration tools also use these ports.",
+        "Mohammad et al. · Port usage",
+    ),
     "numeric_host": (
         "Numeric address",
         "An IP address hides the usual organization name. Devices and "
@@ -199,22 +211,34 @@ def evidence(
         start = host.rfind(".")
         start = max(0, start)
         return "host", start, len(host), host[start:]
-    if key == "userinfo":
+    if key == "nonstandard_port":
+        return "port", 0, len(parts["port"]), parts["port"]
+    if key in {"userinfo", "userinfo_mismatch"}:
         return "userinfo", 0, len(parts["userinfo"]), "•••@"
     if key == "redirect":
         offset = 1
         for name, value in f.query:
             masked = mask_key(name) + "=•••"
-            if engine.redirect(replace(f, query=((name, value),))):
-                destination = urlsplit(unquote(value)).hostname or ""
+            destination = engine.redirect_host(f, name, value)
+            if destination:
                 return (
                     "query",
                     offset,
                     offset + len(masked),
-                    mask_key(name) + " → " + engine.normalize(destination)[0],
+                    mask_key(name) + " → " + destination,
                 )
             offset += len(masked) + 1
-    if key in {"mixed_script", "entropy", "hyphen", "brand_lookalike"}:
+    if key == "brand_lookalike":
+        visual = engine.lookalike_match(f)
+        if visual:
+            start, end, token, _ = visual
+            return "host", start, end, token
+    if key == "entropy":
+        random_token = engine.entropy_match(f)
+        if random_token:
+            start, token = random_token
+            return "host", start, start + len(token), token
+    if key in {"mixed_script", "hyphen"}:
         pos = 0
         for label, decoded in zip(f.labels, f.unicode_labels, strict=True):
             sample = replace(f, labels=(label, ""), unicode_labels=(decoded,))
@@ -224,6 +248,8 @@ def evidence(
                     return "host", start, start + 1, label
                 return "host", pos, pos + len(label), decoded
             pos += len(label) + 1
+    if key == "tenant" and (prefix := engine.tenant_path(f)):
+        return "path", 0, len(prefix), prefix
     if key in {"shortener", "tenant"}:
         domains = (
             config.TENANTS + config.EXTRA_TENANTS
@@ -256,7 +282,7 @@ def inspect_link(raw: str) -> dict:
         "left": "[" if ":" in fields.host else "",
         "host": fields.host,
         "right": "]" if ":" in fields.host else "",
-        "port": f":{parsed.port}" if parsed.port else "",
+        "port": f":{fields.port}" if fields.port else "",
         "path": unquote(fields.path),
         "query": "?" + (query or "•••") if parsed.query else "",
         "fragment": "#•••" if parsed.fragment else "",
@@ -267,6 +293,13 @@ def inspect_link(raw: str) -> dict:
     ):
         title, description, source = COPY[key]
         field, start, end, detail = evidence(fields, key, parts)
+        if key == "brand_lookalike":
+            visual = engine.lookalike_match(fields)
+            if visual:
+                description = (
+                    f"“{detail}” uses characters that resemble “{visual[3]}”. "
+                    "This host is outside that brand's known domains."
+                )
         if key == "altered_brand":
             match = engine.altered_match(fields)
             if match:

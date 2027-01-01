@@ -4,7 +4,7 @@
 
 ![Linkscope showing a 45/100 Suspicious verdict with three highlighted signals](docs/linkscope.png)
 
-The local website, CLI, and Python API use the same 18 rules. All three work offline with **Python 3.10+** and the standard library. There are no external dependencies, API keys, or trained models.
+The local website, CLI, and Python API use the same 20 rules. All three work offline with **Python 3.10+** and the standard library. There are no external dependencies, API keys, or trained models.
 
 ## Quick start
 
@@ -26,7 +26,7 @@ The **Confidence score** measures the strength of phishing signals. It adds rule
 
 | Score | Verdict | Suggested action |
 |---|---|---|
-| 0–29 | Safe | Few signals detected. Check the domain before sharing sensitive information. |
+| 0–29 | Low risk (`Safe` in the API and CLI) | Few signals detected. Check the domain before sharing sensitive information. |
 | 30–64 | Suspicious | Verify the link with the sender through a separate channel. |
 | 65–100 | Phishing | Avoid opening it. Go directly to the official app or website. |
 
@@ -71,13 +71,13 @@ The benchmark contains 100 links marked verified and online by [PhishTank](https
 |---|---|---:|---:|---:|---:|
 | Holdout | Suspicious or higher | 31/40 | 0 | 9 | 77.5% |
 | Holdout | Phishing only | 24/40 | 0 | 16 | 60.0% |
-| Full snapshot | Suspicious or higher | 175/200 | 0 | 25 | 87.5% |
+| Full snapshot | Suspicious or higher | 172/200 | 0 | 28 | 86% |
 | Full snapshot | Phishing only | 141/200 | 0 | 59 | 70.5% |
 
 > [!WARNING]
 > The review threshold caught **11 of 20** held-out phishing links. The other nine received a Safe verdict. The sample is small and some campaigns appear in both splits. A low score cannot guarantee safety.
 
-Run `python test_suite.py --audit` for a CSV comparison of three rule configurations without raw URLs. The public fixture removes selected tracking values, user information, and opaque identifiers. All 200 records retain the original verdicts, scores, and triggered rules. Treat the fixture as untrusted data and never visit its destinations.
+Run `python test_suite.py --audit` for a CSV comparison of three rule configurations without raw URLs. The public fixture removes selected tracking values, user information, and opaque identifiers. The results above use the public fixture. Treat the fixture as untrusted data and never visit its destinations.
 
 ## Privacy and limits
 

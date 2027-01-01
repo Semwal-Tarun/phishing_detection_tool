@@ -15,8 +15,10 @@ const confidence = {
   Safe: "Few or no signs of phishing"
 };
 const sections = {
-  host: "Hostname", userinfo: "User information", path: "Page path", query: "Query parameter"
+  host: "Hostname", userinfo: "User information", path: "Page path",
+  query: "Query parameter", port: "Web port"
 };
+const displayLabel = label => label === "Safe" ? "Low risk" : label;
 const tone = points => points >= 30 ? "high" : points >= 15 ? "mid" : "low";
 const svgNS = "http://www.w3.org/2000/svg";
 let revision = 0;
@@ -147,7 +149,7 @@ function render(result, initial) {
   const {label, score, signals, sample} = result;
   report.dataset.label = label;
   $("badge").textContent = sample ? "Example" : "Complete";
-  $("label").textContent = label;
+  $("label").textContent = displayLabel(label);
   $("confidence").textContent = confidence[label];
   $("count").textContent = signals.length + (signals.length === 1 ? " signal" : " signals");
   drawMeter(score);
@@ -161,7 +163,7 @@ function render(result, initial) {
   $("note").hidden = !notes.length;
   $("findings").replaceChildren(...signals.map(finding));
   if (!signals.length) {
-    $("findings").append(el("p", "None of the 18 checks matched this address. The page itself was not visited or verified.", "empty"));
+    $("findings").append(el("p", "No checks matched this address. The page itself was not visited or verified.", "empty"));
   }
   const [headline, action] = advice[label];
   $("advice").replaceChildren(el("strong", headline), document.createTextNode(" " + action));
@@ -170,7 +172,7 @@ function render(result, initial) {
   });
   $("copyBtn").querySelector("span").textContent = "Copy report";
   report.hidden = false;
-  $("live").textContent = (sample ? "Example. " : "") + label + ". Confidence score " + score + " out of 100. " + action;
+  $("live").textContent = (sample ? "Example. " : "") + displayLabel(label) + ". Confidence score " + score + " out of 100. " + action;
   if (!initial && report.getBoundingClientRect().bottom > window.innerHeight) {
     report.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   }
@@ -288,7 +290,7 @@ $("copyBtn").onclick = async () => {
   const {label, score, signals, sample} = current;
   const text = [
     "Linkscope " + (sample ? "example " + sample : "scan"),
-    label + " · Phishing confidence " + score + "/100 (rule points, not a probability)",
+    displayLabel(label) + " · Phishing confidence " + score + "/100 (rule points, not a probability)",
     ...signals.map(s => s.title + " (+" + s.points + ") — " + s.why),
     advice[label].join(" ")
   ].join("\n");
