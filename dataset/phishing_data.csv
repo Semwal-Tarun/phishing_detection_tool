@@ -1,7 +1,0 @@
-URL,Label
-http://malicious-site.com,1
-https://google.com,0
-http://192.168.1.1/fake,1
-https://github.com,0
-http://paypal-fake.malicious.com,1
-https://microsoft.com/security,0
