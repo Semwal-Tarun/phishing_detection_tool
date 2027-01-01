@@ -1,0 +1,9 @@
+.sources/
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.env
+.vscode/
+.idea/
+.DS_Store

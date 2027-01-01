@@ -1,0 +1,1762 @@
+{
+  "sources": {
+    "phish.csv.gz": {
+      "origin": "https\u003a//data.phishtank.com/data/online-valid.csv.gz",
+      "date": "Fri, 01 Jan 2027 13:12:19 GMT",
+      "sha256": "2be0708a31376f4fcf0a8176b81a104e42ecb6b2d922fec7279ad0a7196b6692"
+    },
+    "tranco.zip": {
+      "origin": "https\u003a//tranco-list.eu/top-1m.csv.zip",
+      "date": "Fri, 01 Jan 2027 13:12:21 GMT",
+      "sha256": "9ec1e6a3fc2479d92cff8a9d8822814822dc90ad265edb6d1ee36a2a000d5e0a"
+    },
+    "selfhosted.md": {
+      "origin": "https\u003a//raw.githubusercontent.com/awesome-selfhosted/awesome-selfhosted/master/README.md",
+      "date": "Fri, 01 Jan 2027 13:12:58 GMT",
+      "sha256": "61826d07c91a69a046cac0d414b25bc3819078792375159299327ece55b513c9"
+    },
+    "aws.html": {
+      "origin": "https\u003a//aws.amazon.com/",
+      "date": "Fri, 01 Jan 2027 13:12:45 GMT",
+      "sha256": "149d03b3766803e80fd8505aad4a93e1f3b9052cec22bf54e7eda0c938fca58b"
+    },
+    "azure.html": {
+      "origin": "https\u003a//azure.microsoft.com/en-us/",
+      "date": "Fri, 01 Jan 2027 13:12:51 GMT",
+      "sha256": "643136243d7c919b25023dee297f340d68148f799177b982259109064f3ac15e"
+    },
+    "cloud.html": {
+      "origin": "https\u003a//cloud.google.com/",
+      "date": "Fri, 01 Jan 2027 13:12:54 GMT",
+      "sha256": "67d67f907a3a41d64d1a47fc1bb459de6c75cef97ba6370921c324f14255b8e5"
+    },
+    "hubspot.html": {
+      "origin": "https\u003a//www.hubspot.com/",
+      "date": "Fri, 01 Jan 2027 13:13:01 GMT",
+      "sha256": "e82cbc13375b4d59af7bcf53f434a781a77efa00284d7591e62ef20cc6031888"
+    }
+  },
+  "rows": [
+    {
+      "url": "http\u003a//io-docs--trzor.gitbook.io/en-us",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580754",
+      "time": "2026-12-28T17:51:26+00:00",
+      "id": "P001",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bcnsolctdes2026-ve.vercel.app",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582637",
+      "time": "2026-12-31T05:51:20+00:00",
+      "id": "P002",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.addwets.top",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579119",
+      "time": "2026-12-28T02:01:55+00:00",
+      "id": "P003",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bradesco.solucaopjempresa.digital",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582068",
+      "time": "2026-12-29T20:01:43+00:00",
+      "id": "P004",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ojig.eu.cc/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582237",
+      "time": "2026-12-30T07:11:26+00:00",
+      "id": "P005",
+      "split": "holdout",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//allegro.1010f-302.forum/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579478",
+      "time": "2026-12-28T05:01:55+00:00",
+      "id": "P006",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ingresa.firmdigital.site/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581619",
+      "time": "2026-12-28T14:21:16+00:00",
+      "id": "P007",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.9a678cbb6baddc8bb2f4276210096237.xyz",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580954",
+      "time": "2026-12-28T20:11:34+00:00",
+      "id": "P008",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bnionligestibn.onligesbncgesti.workers.dev/index1",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582488",
+      "time": "2026-12-31T02:11:36+00:00",
+      "id": "P009",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//olx.pl-offerta-83083-80389-90223.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581935",
+      "time": "2026-12-29T11:41:31+00:00",
+      "id": "P010",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//view.page/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582762",
+      "time": "2026-12-31T11:41:28+00:00",
+      "id": "P011",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//2f2bbf22.prc-crownsport.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581958",
+      "time": "2026-12-29T13:21:18+00:00",
+      "id": "P012",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//allegro.pl-offerta-72082-80280-80281-13312.sbs/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582040",
+      "time": "2026-12-29T19:21:26+00:00",
+      "id": "P013",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-tvm.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579756",
+      "time": "2026-12-28T08:02:35+00:00",
+      "id": "P014",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-bsn.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579688",
+      "time": "2026-12-28T07:21:24+00:00",
+      "id": "P015",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//user-account-check.vercel.app/login",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580589",
+      "time": "2026-12-28T16:21:42+00:00",
+      "id": "P016",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.kup271.click/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581591",
+      "time": "2026-12-29T01:41:46+00:00",
+      "id": "P017",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//profile.inclusive.click/communications.html",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580054",
+      "time": "2026-12-28T10:51:29+00:00",
+      "id": "P018",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//allegro-lokalnie.97749.cc",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9578917",
+      "time": "2026-12-28T00:31:43+00:00",
+      "id": "P019",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//best-change.org//",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581564",
+      "time": "2026-12-28T13:01:54+00:00",
+      "id": "P020",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//eportal-elster-app.de/main/idnr/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580827",
+      "time": "2026-12-28T18:51:33+00:00",
+      "id": "P021",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//sapologin.weebly.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581574",
+      "time": "2026-12-29T01:41:46+00:00",
+      "id": "P022",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//dpd.pl-paycore-472874848384.sbs/a/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581613",
+      "time": "2026-12-28T21:21:31+00:00",
+      "id": "P023",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//allegro-lokalnie.e8054a405f430c1555cde7650923c00c.xyz/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581074",
+      "time": "2026-12-28T21:11:28+00:00",
+      "id": "P024",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//allegro-lokalnie.66393078.cc/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581896",
+      "time": "2026-12-29T10:02:00+00:00",
+      "id": "P025",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.pi-ogloszenie92452.top/oferta/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580798",
+      "time": "2026-12-28T18:31:22+00:00",
+      "id": "P026",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.ilptl5343.top/allegrolokalnie.js",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581318",
+      "time": "2026-12-28T23:21:32+00:00",
+      "id": "P027",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//www.allegrolokalnie.order3194.shop",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582465",
+      "time": "2026-12-31T02:02:12+00:00",
+      "id": "P028",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//vinted.plck72980.cyou/samsung-galaxy-tab-s10-lite-128/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580569",
+      "time": "2026-12-28T16:11:23+00:00",
+      "id": "P029",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//bradesco.solucaopjempresa.click",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582081",
+      "time": "2026-12-29T20:41:19+00:00",
+      "id": "P030",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//connect-pages-axway.pages.dev/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581450",
+      "time": "2026-12-29T01:51:29+00:00",
+      "id": "P031",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//xyjkz.top/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581970",
+      "time": "2026-12-29T13:41:24+00:00",
+      "id": "P032",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//@newviv2-161255673571.southamerica-east1.run.app",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580682",
+      "time": "2026-12-29T05:21:30+00:00",
+      "id": "P033",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//@dsnrl1-455312475075.southamerica-east1.run.app",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9578950",
+      "time": "2026-12-28T00:51:19+00:00",
+      "id": "P034",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//customerarea-aruba-it-start.foofilm.hu/loginpel/aruba/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581832",
+      "time": "2026-12-29T09:02:09+00:00",
+      "id": "P035",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//sites.google.com/view/ledger-v4",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581677",
+      "time": "2026-12-29T02:31:32+00:00",
+      "id": "P036",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//mondialrelay-colis.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9583108",
+      "time": "2027-01-01T11:41:24+00:00",
+      "id": "P037",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ln.run/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581608",
+      "time": "2026-12-29T01:51:28+00:00",
+      "id": "P038",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//bci-cl.vercel.app/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582254",
+      "time": "2026-12-30T07:41:19+00:00",
+      "id": "P039",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-bsv.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579692",
+      "time": "2026-12-28T07:21:24+00:00",
+      "id": "P040",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//vwvbancainternacional-internacionalonline.waceso.site/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581280",
+      "time": "2026-12-27T19:31:38+00:00",
+      "id": "P041",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//fakaley-ganzou.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581475",
+      "time": "2026-12-29T00:41:28+00:00",
+      "id": "P042",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ITAUEMPRESA.COM/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582804",
+      "time": "2026-12-31T15:31:34+00:00",
+      "id": "P043",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bradesco.prevencaocliente.digital",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580146",
+      "time": "2026-12-28T12:11:23+00:00",
+      "id": "P044",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//olx.dawad.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579917",
+      "time": "2026-12-28T09:21:20+00:00",
+      "id": "P045",
+      "split": "holdout"
+    },
+    {
+      "url": "http\u003a//connexionnumericable.weebly.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582807",
+      "time": "2026-12-31T15:41:24+00:00",
+      "id": "P046",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//netempresasatendimento.online",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582069",
+      "time": "2026-12-29T20:01:43+00:00",
+      "id": "P047",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//moja-dostawa8.lat/o/ob8hd/#selectedbank9",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579201",
+      "time": "2026-12-28T02:21:30+00:00",
+      "id": "P048",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.o9043442.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579804",
+      "time": "2026-12-28T08:31:46+00:00",
+      "id": "P049",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//reprog-livmond.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579573",
+      "time": "2026-12-28T06:02:04+00:00",
+      "id": "P050",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//app-service-check-rinnovi.haerle.art/Mylogin/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579138",
+      "time": "2026-12-28T02:01:55+00:00",
+      "id": "P051",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//midwesttacticalo.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580340",
+      "time": "2026-12-28T13:31:34+00:00",
+      "id": "P052",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bafkreigctixywrgwjk56ihjerllaazd5h3pauziniqefamtx56jrscrapa.ipfs.inbrowser.link/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580683",
+      "time": "2026-12-28T17:02:13+00:00",
+      "id": "P053",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//marvelous-naiad-21f3ee.netlify.app/login",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580208",
+      "time": "2026-12-28T12:31:43+00:00",
+      "id": "P054",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//conexiondigitalbaninfoban.iceiy.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580263",
+      "time": "2026-12-28T13:01:55+00:00",
+      "id": "P055",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//paytochka24.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9583084",
+      "time": "2027-01-01T10:31:16+00:00",
+      "id": "P056",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.pv-oferta312da.cfd",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582291",
+      "time": "2026-12-30T10:21:25+00:00",
+      "id": "P057",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ask-log-en-ledgers.wasmer.app/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581410",
+      "time": "2026-12-29T00:02:24+00:00",
+      "id": "P058",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//portalservico1496.z43.web.core.windows.net/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9578689",
+      "time": "2026-12-29T05:21:30+00:00",
+      "id": "P059",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//wuguobbs.com/member/qrwy",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581955",
+      "time": "2026-12-29T13:21:18+00:00",
+      "id": "P060",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//blueverify.blueverify.workers.dev/home",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581576",
+      "time": "2026-12-29T01:41:46+00:00",
+      "id": "P061",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//e-afit-001col.iceiy.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581240",
+      "time": "2026-12-28T23:11:18+00:00",
+      "id": "P062",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//char-ter-mail-update.weeblysite.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579767",
+      "time": "2026-12-28T08:02:35+00:00",
+      "id": "P063",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-usa.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581932",
+      "time": "2026-12-29T11:41:31+00:00",
+      "id": "P064",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-tra.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580346",
+      "time": "2026-12-28T13:41:17+00:00",
+      "id": "P065",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//e-prime-expiration.com/index.php",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581898",
+      "time": "2026-12-29T10:11:18+00:00",
+      "id": "P066",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//meuapp-netempresas.digital",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580158",
+      "time": "2026-12-28T12:11:23+00:00",
+      "id": "P067",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegro-lokalnie.pl923474.cfd",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581762",
+      "time": "2026-12-29T02:51:16+00:00",
+      "id": "P068",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//@dsnrl4-455312475075.southamerica-east1.run.app",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9578686",
+      "time": "2026-12-29T05:21:30+00:00",
+      "id": "P069",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//maxis.maxcreditc.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582674",
+      "time": "2026-12-31T07:41:24+00:00",
+      "id": "P070",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//be-opnieuw-distribution.com/captcha",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581494",
+      "time": "2026-12-29T00:51:26+00:00",
+      "id": "P071",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//trustwallet.com-security.vip/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581165",
+      "time": "2026-12-28T21:31:25+00:00",
+      "id": "P072",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.pl-897080924.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580325",
+      "time": "2026-12-28T13:21:29+00:00",
+      "id": "P073",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.pl-offerta-82930-82783-98723.sbs/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581649",
+      "time": "2026-12-29T02:11:31+00:00",
+      "id": "P074",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.ofe903202.sbs/oferta/id-u7pc2-nowy-glosnik-jbl-xtreme-4-bluetooth",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579947",
+      "time": "2026-12-28T09:31:35+00:00",
+      "id": "P075",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//flowcode.com/p/e1ZlzjdnRu",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579748",
+      "time": "2026-12-28T07:51:22+00:00",
+      "id": "P076",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegro.approvedfuture.sbs/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579808",
+      "time": "2026-12-28T08:31:46+00:00",
+      "id": "P077",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//allegro.12030120h.forum/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579897",
+      "time": "2026-12-28T09:11:30+00:00",
+      "id": "P078",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegro-lokalnie.pl-5739957.cfd",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580123",
+      "time": "2026-12-28T11:51:25+00:00",
+      "id": "P079",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//webmail-login.onrender.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582806",
+      "time": "2026-12-31T15:41:24+00:00",
+      "id": "P080",
+      "split": "holdout"
+    },
+    {
+      "url": "http\u003a//sfr55.weebly.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581533",
+      "time": "2026-12-29T01:31:45+00:00",
+      "id": "P081",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//vxw.eko.temporary.site/ken/index.html",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580412",
+      "time": "2026-12-28T14:31:34+00:00",
+      "id": "P082",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegro.320120g-g409d2.buzz",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579852",
+      "time": "2026-12-28T08:51:23+00:00",
+      "id": "P083",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.o09324.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579850",
+      "time": "2026-12-28T08:51:23+00:00",
+      "id": "P084",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegro.unionforever.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582046",
+      "time": "2026-12-29T19:31:23+00:00",
+      "id": "P085",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//fiverr-assignment.rest/project/base",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582794",
+      "time": "2026-12-31T14:31:46+00:00",
+      "id": "P086",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//vinted.pl-offerta-72082-80280-80281-13312.sbs/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582042",
+      "time": "2026-12-29T19:21:26+00:00",
+      "id": "P087",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//connect-pages-syncfusion.pages.dev",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581447",
+      "time": "2026-12-29T01:51:29+00:00",
+      "id": "P088",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.pl-723910latwpmk8274519hubmwp692851.cfd",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581329",
+      "time": "2026-12-28T23:31:48+00:00",
+      "id": "P089",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ws5skp.icu/o/ob8hd/#selectedbank9",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582329",
+      "time": "2026-12-30T11:41:15+00:00",
+      "id": "P090",
+      "split": "holdout",
+      "redacted": true
+    },
+    {
+      "url": "http\u003a//trustwallet.vaultforlegacy.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9581509",
+      "time": "2026-12-29T05:02:03+00:00",
+      "id": "P091",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ld.mandiric.com",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582695",
+      "time": "2026-12-31T07:51:28+00:00",
+      "id": "P092",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//eyl.kbj.temporary.site/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580576",
+      "time": "2026-12-28T16:21:42+00:00",
+      "id": "P093",
+      "split": "development"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.thatindexblack83.sbs/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582663",
+      "time": "2026-12-31T06:31:39+00:00",
+      "id": "P094",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//att-currently-03-21-2025.weeblysite.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582207",
+      "time": "2026-12-30T03:02:06+00:00",
+      "id": "P095",
+      "split": "holdout"
+    },
+    {
+      "url": "http\u003a//allegrolokalnie.oferta09232.click/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9580838",
+      "time": "2026-12-28T19:02:05+00:00",
+      "id": "P096",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-uxz.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582009",
+      "time": "2026-12-29T15:51:18+00:00",
+      "id": "P097",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//allegrolokalnie.pl-372916785.sbs",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582118",
+      "time": "2026-12-29T21:21:34+00:00",
+      "id": "P098",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.brt-txi.eu.cc/it/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9579579",
+      "time": "2026-12-28T06:11:49+00:00",
+      "id": "P099",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//domaine-swiss0808.jimdofree.com/",
+      "label": "Phishing",
+      "source": "phish.csv.gz",
+      "record": "9582211",
+      "time": "2026-12-30T03:11:31+00:00",
+      "id": "P100",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//wordpress.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "wordpress.org #67",
+      "id": "S001",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//nginx.org/en/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "nginx.org #95",
+      "id": "S002",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.openstreetmap.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "openstreetmap.org #386",
+      "id": "S003",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.instructure.com/canvas/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "instructure.com #903",
+      "id": "S004",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.odoo.com",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "odoo.com #906",
+      "id": "S005",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//posthog.com",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "posthog.com #952",
+      "id": "S006",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//nextcloud.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "nextcloud.com #1018",
+      "id": "S007",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//lichess.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "lichess.org #1122",
+      "id": "S008",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//moodle.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "moodle.org #1883",
+      "id": "S009",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.proofpoint.com/us/products/email-protection/open-source-email-solution",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "proofpoint.com #2169",
+      "id": "S010",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//home-assistant.io/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "home-assistant.io #2432",
+      "id": "S011",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//matomo.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "matomo.org #2608",
+      "id": "S012",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.drupal.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "drupal.org #2682",
+      "id": "S013",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//adguard.com/en/adguard-home/overview.html",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "adguard.com #2739",
+      "id": "S014",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//woocommerce.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "woocommerce.com #2774",
+      "id": "S015",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.videolan.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "videolan.org #3125",
+      "id": "S016",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//codeberg.org/Offerel/SyncMarks-Webapp",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "codeberg.org #3209",
+      "id": "S017",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.mediawiki.org/wiki/MediaWiki",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "mediawiki.org #3268",
+      "id": "S018",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.joomla.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "joomla.org #3383",
+      "id": "S019",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//bitwarden.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "bitwarden.com #3425",
+      "id": "S020",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.edx.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "edx.org #3781",
+      "id": "S021",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//gitea.com",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "gitea.com #3832",
+      "id": "S022",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//ollama.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "ollama.com #4048",
+      "id": "S023",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.zimbra.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "zimbra.com #4114",
+      "id": "S024",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//plausible.io/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "plausible.io #4141",
+      "id": "S025",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//ghost.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "ghost.org #4281",
+      "id": "S026",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.prestashop.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "prestashop.com #4347",
+      "id": "S027",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.eclipse.org/che/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "eclipse.org #4468",
+      "id": "S028",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//syncthing.net/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "syncthing.net #4520",
+      "id": "S029",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.phpbb.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "phpbb.com #4551",
+      "id": "S030",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.overleaf.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "overleaf.com #5250",
+      "id": "S031",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.haproxy.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "haproxy.org #5849",
+      "id": "S032",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//joinmastodon.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "joinmastodon.org #5872",
+      "id": "S033",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//open-meteo.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "open-meteo.com #6034",
+      "id": "S034",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//caddyserver.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "caddyserver.com #7327",
+      "id": "S035",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//f-droid.org",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "f-droid.org #7406",
+      "id": "S036",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//transmissionbt.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "transmissionbt.com #9595",
+      "id": "S037",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.discourse.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "discourse.org #10432",
+      "id": "S038",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.dokuwiki.org/DokuWiki",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "dokuwiki.org #10990",
+      "id": "S039",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//forgejo.org",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "forgejo.org #12975",
+      "id": "S040",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//element.io",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "element.io #13083",
+      "id": "S041",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.samba.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "samba.org #13181",
+      "id": "S042",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.opencart.com",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "opencart.com #13672",
+      "id": "S043",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//weblate.org",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "weblate.org #13879",
+      "id": "S044",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//umami.is/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "umami.is #14164",
+      "id": "S045",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//ntfy.sh/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "ntfy.sh #14891",
+      "id": "S046",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//konghq.com/kong/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "konghq.com #15066",
+      "id": "S047",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//languagetool.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "languagetool.org #15128",
+      "id": "S048",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//calibre-ebook.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "calibre-ebook.com #16278",
+      "id": "S049",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//jellyfin.org",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "jellyfin.org #17688",
+      "id": "S050",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.rstudio.com/products/rstudio/#Server",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "rstudio.com #17701",
+      "id": "S051",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.redmine.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "redmine.org #18273",
+      "id": "S052",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//pretix.eu/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "pretix.eu #18352",
+      "id": "S053",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//kodi.tv/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "kodi.tv #18939",
+      "id": "S054",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//typo3.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "typo3.org #19045",
+      "id": "S055",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.simplemachines.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "simplemachines.org #19753",
+      "id": "S056",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.limesurvey.org",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "limesurvey.org #19826",
+      "id": "S057",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//mailinabox.email/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "mailinabox.email #19977",
+      "id": "S058",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//piwigo.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "piwigo.org #20188",
+      "id": "S059",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//fluxer.com",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "fluxer.com #20748",
+      "id": "S060",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//sonarr.tv/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "sonarr.tv #23620",
+      "id": "S061",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//jitsi.org/Projects/JitsiMeet",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "jitsi.org #24630",
+      "id": "S062",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//frappe.io/hr",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "frappe.io #25006",
+      "id": "S063",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.openssh.com/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "openssh.com #26150",
+      "id": "S064",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.qbittorrent.org/",
+      "label": "Safe",
+      "source": "selfhosted.md",
+      "record": "qbittorrent.org #27290",
+      "id": "S065",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//signin.aws.amazon.com/signup?request_type=builderId&sc_icampaign=hp-5-free-tier-25&sc_ichannel=ha&sc_iplace=hero",
+      "label": "Safe",
+      "source": "aws.html",
+      "record": "amazon.com #29",
+      "id": "S066",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin",
+      "label": "Safe",
+      "source": "aws.html",
+      "record": "amazon.com #29",
+      "id": "S067",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//docs.aws.amazon.com/?nc2=h_rsc_lrn_docs",
+      "label": "Safe",
+      "source": "aws.html",
+      "record": "amazon.com #29",
+      "id": "S068",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//console.aws.amazon.com/support/home/?nc1=f_dr",
+      "label": "Safe",
+      "source": "aws.html",
+      "record": "amazon.com #29",
+      "id": "S069",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//signin.aws.amazon.com/signup?request_type=builderId",
+      "label": "Safe",
+      "source": "aws.html",
+      "record": "amazon.com #29",
+      "id": "S070",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?LinkId=2388201&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S071",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?linkid=2271942&q=product:microsoft-products-and-services/azure&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S072",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?LinkId=2387640&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S073",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?linkid=2275431",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S074",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?LinkId=2386178&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S075",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?linkid=2271942&q=product:microsoft-products-and-services/azure/azure-ai-+-machine-learning/azure-ai-services&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S076",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?LinkId=2393578&clcid=0x409",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S077",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//go.microsoft.com/fwlink/?linkid=2239941",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S078",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//marketplace.microsoft.com/en-us?ocid=cmmlfmswr62",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S079",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.microsoft.com/en-us/customers/search?filters=product%3Aazure",
+      "label": "Safe",
+      "source": "azure.html",
+      "record": "microsoft.com #14",
+      "id": "S080",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//accounts.google.com/AccountChooser?continue=https\u003a//cloud.google.com/&hl=en-US&prompt=select_account&service=cloudconsole",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S081",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//cloud.google.com/products?pds=CAY#managment-tools",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S082",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//cloud.google.com/products?pds=CAE#ai-and-machine-learning",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S083",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//cloud.google.com/contact?direct=true",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S084",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//console.cloud.google.com/freetrial?redirectPath=/products/solutions/details/dynamic-web-app",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S085",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//console.cloud.google.com/freetrial?redirectPath=/gemini-enterprise",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S086",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//cloud.google.com/products?pds=CAQ#data-analytics",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S087",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//workspace.google.com/solutions/enterprise/?enterprise-benefits_activeEl=connect/",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S088",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//cloud.google.com/products?pds=CAUSAQ0#networking",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S089",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//console.cloud.google.com/freetrial/?redirectPath=/agent-platform/overview",
+      "label": "Safe",
+      "source": "cloud.html",
+      "record": "google.com #1",
+      "id": "S090",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//ir.hubspot.com/",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S091",
+      "split": "development",
+      "redacted": true
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/products/sales",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S092",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/products/cms/ai-website-generator",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S093",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/partners/solutions",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S094",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/products/cms/web-hosting",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S095",
+      "split": "holdout"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/products/aeo",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S096",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/company/board-of-directors",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S097",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/products/crm/live-chat",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S098",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//app.hubspot.com/signup-hubspot/crm",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S099",
+      "split": "development"
+    },
+    {
+      "url": "https\u003a//www.hubspot.com/case-studies/motor",
+      "label": "Safe",
+      "source": "hubspot.html",
+      "record": "hubspot.com #323",
+      "id": "S100",
+      "split": "holdout"
+    }
+  ]
+}
